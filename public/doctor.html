@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor &amp; Registration Console — KeshavSoft</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">KS</div>
+      <div>
+        <h1 class="topbar-title">Appointment Registration &amp; Doctor Console</h1>
+        <p class="topbar-subtitle">JSON Persistence via @keshavsoft/kschema</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div id="wsStatus" class="conn-pill">
+        <span class="conn-dot"></span>
+        <span id="wsStatusText">Connecting...</span>
+      </div>
+      <a href="/display" target="_blank" rel="noopener" class="nav-link">Open Display Screen ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Counters -->
+    <section class="stats-grid" aria-label="Queue summary">
+      <div class="stat-card">
+        <div class="stat-label">Total Registered</div>
+        <div id="statTotal" class="stat-value">0</div>
+      </div>
+      <div class="stat-card stat-waiting">
+        <div class="stat-label">Waiting</div>
+        <div id="statWaiting" class="stat-value">0</div>
+      </div>
+      <div class="stat-card stat-called">
+        <div class="stat-label">Called</div>
+        <div id="statCalled" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Completed</div>
+        <div id="statCompleted" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <section class="doctor-layout">
+      <!-- Left Column: Patient Registration Form -->
+      <aside class="card">
+        <div class="card-header">
+          <h2 class="card-title">Register Patient</h2>
+        </div>
+        <div class="card-body">
+          <form id="registrationForm" novalidate>
+            <div class="form-group">
+              <label for="patientName" class="form-label">Patient Full Name</label>
+              <input
+                id="patientName"
+                name="patientName"
+                type="text"
+                class="form-input"
+                placeholder="e.g. Aarav Sharma"
+                minlength="2"
+                maxlength="80"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="mobileNumber" class="form-label">Mobile Number</label>
+              <input
+                id="mobileNumber"
+                name="mobileNumber"
+                type="tel"
+                class="form-input"
+                placeholder="e.g. 9876543210"
+                pattern="[0-9]{10,15}"
+                required
+                autocomplete="off"
+              />
+              <p class="form-hint">Enter 10 to 15 digits (spaces or hyphens allowed).</p>
+            </div>
+
+            <button id="registerBtn" type="submit" class="btn btn-primary btn-full">
+              Register &amp; Generate Token
+            </button>
+
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="active-banner" aria-live="polite">
+            <div class="active-banner-label">Currently On Display</div>
+            <div id="activeToken" class="active-banner-token">—</div>
+            <div id="activePatient" class="active-banner-name">No patient currently called</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Appointments Queue Table -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Registered Appointments</h2>
+          <div class="filter-group" role="tablist" aria-label="Filter appointments by status">
+            <button type="button" class="filter-pill active" data-filter="All">All</button>
+            <button type="button" class="filter-pill" data-filter="Waiting">Waiting</button>
+            <button type="button" class="filter-pill" data-filter="Called">Called</button>
+            <button type="button" class="filter-pill" data-filter="Completed">Completed</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Patient Name</th>
+                <th>Mobile Number</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsTbody">
+              <tr>
+                <td colspan="5" class="empty-state">Loading appointments...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/js/doctor.js" defer></script>
+</body>
+</html>

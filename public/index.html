@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeshavSoft Appointment System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">KS</div>
+      <div>
+        <h1 class="topbar-title">KeshavSoft Clinic Queue</h1>
+        <p class="topbar-subtitle">Powered by @keshavsoft/kschema &amp; Real-Time WebSockets</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="launcher-grid">
+      <article class="launcher-card">
+        <div>
+          <h2>Registration &amp; Doctor Console</h2>
+          <p>
+            Register incoming patients, generate sequential appointment numbers (APT-001),
+            persist records to JSON via <code>@keshavsoft/kschema</code>, and call or complete appointments.
+          </p>
+        </div>
+        <a href="/doctor" class="btn btn-primary">Open Doctor Interface (/doctor)</a>
+      </article>
+
+      <article class="launcher-card">
+        <div>
+          <h2>Public Waiting Room Display</h2>
+          <p>
+            Full-screen real-time waiting room display showing the currently called appointment,
+            status, upcoming queue, refresh recovery, and Web Audio chime alerts.
+          </p>
+        </div>
+        <a href="/display" class="btn btn-complete">Open Display Screen (/display)</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
