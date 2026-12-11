@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting Room Display — KeshavSoft</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="display-page">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">KS</div>
+      <div>
+        <h1 class="topbar-title">KeshavSoft Clinic — Live Waiting Room Display</h1>
+        <p class="topbar-subtitle">Real-time Queue Notifications</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="soundToggleBtn" type="button" class="sound-btn">
+        Enable Sound Chime
+      </button>
+      <div id="wsStatus" class="conn-pill">
+        <span class="conn-dot"></span>
+        <span id="wsStatusText">Connecting...</span>
+      </div>
+      <a href="/doctor" class="nav-link">Doctor Console</a>
+    </div>
+  </header>
+
+  <main class="display-main">
+    <!-- Hero Callout Card -->
+    <section id="displayHero" class="display-hero" aria-live="assertive">
+      <div class="display-kicker">
+        <span class="pulse-dot"></span>
+        <span>Now Serving</span>
+      </div>
+
+      <div id="displayToken" class="display-token">—</div>
+      <div id="displayPatient" class="display-patient">Waiting for Next Call</div>
+
+      <div class="display-meta-row">
+        <span id="displayStatus" class="display-status-pill idle">Status: Standby</span>
+        <span id="displayCalledTime" class="display-time"></span>
+      </div>
+    </section>
+
+    <!-- Bottom Queue Strip & Live Info -->
+    <section class="display-bottom-grid">
+      <div class="display-panel">
+        <h2 class="display-panel-title">Up Next (Waiting Queue)</h2>
+        <div id="waitingQueueList" class="queue-chips">
+          <span class="display-time">No patients currently waiting.</span>
+        </div>
+      </div>
+
+      <div class="display-panel">
+        <h2 class="display-panel-title">Live Board Status</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #cbd5e1;">
+          <div>Local Time: <strong id="liveClock" style="color: #fff;">--:--:--</strong></div>
+          <div>Waiting in Queue: <strong id="displayWaitingCount" style="color: #fbbf24;">0</strong></div>
+          <div>Completed Today: <strong id="displayCompletedCount" style="color: #6ee7b7;">0</strong></div>
+          <div>Connected Screens: <strong id="connectedScreensCount" style="color: #38bdf8;">1</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/display.js" defer></script>
+</body>
+</html>
