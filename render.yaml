@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: keshavsoft-appointment-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
