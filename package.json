@@ -1,0 +1,23 @@
+{
+  "name": "keshavsoft-appointment-system",
+  "version": "1.0.0",
+  "description": "Appointment Registration & Real-Time Notification System built with @keshavsoft/kschema, Node.js, WebSockets, and vanilla HTML/CSS/JS.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "keshavsoft",
+    "kschema",
+    "appointments",
+    "json-crud",
+    "websocket",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@keshavsoft/kschema": "^1.18.1",
+    "ws": "^8.18.0"
+  }
+}
